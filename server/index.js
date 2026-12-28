@@ -113,8 +113,9 @@ createServer(async (request, response) => {
       skipConflicts = false,
     } = JSON.parse(raw);
 
+    const isValidTitle = typeof title === 'string' && title.trim().length > 0;
     const isValidDate = typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date);
-    if (!roomId || !owner || !title || !isValidDate || !startTime || !endTime || endTime <= startTime) {
+    if (!roomId || !owner || !isValidTitle || !isValidDate || !startTime || !endTime || endTime <= startTime) {
       return send(response, 400, {error: 'Thông tin chưa hợp lệ'});
     }
 
